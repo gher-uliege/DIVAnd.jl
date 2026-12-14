@@ -3,7 +3,7 @@ uuid = "efc8151c-67de-5a8f-9a35-d8f54746ae9d"
 keywords = ["interpolation", "data analysis", "spatial data analysis", "oceanography"]
 license = "GPL2+"
 desc = "DIVAnd performs an n-dimensional variational analysis of arbitrarily located observations"
-version = "2.8.0"
+version = "2.8.1"
 
 [deps]
 AlgebraicMultigrid = "2169fc97-5a83-5252-b627-83903c6c433c"
@@ -30,6 +30,12 @@ SuiteSparse = "4607b0f0-06f3-5cda-b6b1-a6196a1729e9"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 UUIDs = "cf7118a7-6976-5b1a-9a39-7adc72f591a4"
 ZipFile = "a5390f91-8eb1-5f08-bee0-b1d1ffed6cea"
+
+[weakdeps]
+Parquet2 = "98572fba-bba0-415d-956f-fa77e587d26d"
+
+[extensions]
+DIVAndParquet2Ext = "Parquet2"
 
 [compat]
 AlgebraicMultigrid = "1.1.0, 2"
