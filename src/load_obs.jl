@@ -136,20 +136,22 @@ time ("obstime") and identifiers ("obsids") will also be loaded.
 Numeric output arguments will have the type `T`.
 
 """
-function loadobs(T, filename, varname; chunksize = 1_000_000)
-
+function loadobs(T, filename::AbstractString, varname; chunksize = 1_000_000)
     Dataset(filename, "r") do ds
-        time = nomissing(ds["obstime"][:])::Vector{DateTime}
-
-        lon = Vector{T}(nomissing(ds["obslon"][:], NaN))
-        lat = Vector{T}(nomissing(ds["obslat"][:], NaN))
-        depth = Vector{T}(nomissing(ds["obsdepth"][:], NaN))
-        value = Vector{T}(nomissing(ds[varname][:], NaN))
-
-        obsid = loadobsid(ds, "obsid"; chunksize = chunksize)
-
-        return value, lon, lat, depth, time, obsid
+        return loadobs(T, ds, varname; chunksize)
     end
+end
+
+function loadobs(T, ds::NCDatasets.AbstractNCDataset, varname; chunksize = 1_000_000)
+    time = nomissing(ds["obstime"][:])::Vector{DateTime}
+    lon = Vector{T}(nomissing(ds["obslon"][:], NaN))
+    lat = Vector{T}(nomissing(ds["obslat"][:], NaN))
+    depth = Vector{T}(nomissing(ds["obsdepth"][:], NaN))
+    value = Vector{T}(nomissing(ds[varname][:], NaN))
+
+    obsid = loadobsid(ds, "obsid"; chunksize = chunksize)
+
+    return value, lon, lat, depth, time, obsid
 end
 
 
