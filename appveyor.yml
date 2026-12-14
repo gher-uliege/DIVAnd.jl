@@ -1,6 +1,8 @@
+image: Visual Studio 2022
+
 environment:
   matrix:
-  - julia_version: 1.11
+  - julia_version: 1.13
 
 platform:
   - x86 # 32-bit
